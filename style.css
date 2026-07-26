@@ -43,10 +43,38 @@
   --font-reading:  'Newsreader', Georgia, serif;
   --font-mono:     ui-monospace, SFMono-Regular, 'Cascadia Mono', Consolas, monospace;
 
+  /* Wordmark sheen: base colour, mid tone, and the highlight that sweeps across. */
+  --gleam-base:    #7c6af7;
+  --gleam-mid:     #a99bff;
+  --gleam-hi:      #ffffff;
+
   --measure:       68rem;
   --gutter:        clamp(1.25rem, 5vw, 3rem);
 
   color-scheme: dark;
+}
+
+/* Light theme, mirroring the app's "Paper" preset. A pre-paint inline script
+   always writes data-theme (from localStorage, else the OS preference), so this
+   single block covers both the toggle and the system default. */
+:root[data-theme='light'] {
+  --bg:            #f6f6f8;
+  --surface:       #ffffff;
+  --surface-2:     #f0f0f4;
+  --border:        #e2e2e9;
+  --accent:        #6a52e0;
+  --accent-hover:  #5741c4;
+  /* White scores ~6.5:1 on #6a52e0; near-black would fail here. */
+  --on-accent:     #ffffff;
+  --text-1:        #1a1a20;
+  --text-2:        #5b5a67;
+  --text-3:        #83818d;
+
+  --gleam-base:    #6a52e0;
+  --gleam-mid:     #8a72ff;
+  --gleam-hi:      #b4a3ff;
+
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -59,6 +87,8 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* Softens the theme switch instead of snapping between palettes. */
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 a { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
@@ -92,16 +122,73 @@ code {
 }
 
 .wordmark {
-  font-size: 1.125rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--text-1);
+  font-size: clamp(1.5rem, 3.5vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--gleam-base);
   text-decoration: none;
 }
 
-.nav nav { display: flex; gap: 1.5rem; }
+/* A highlight that drifts across the letterforms. Guarded by @supports because
+   background-clip: text needs `color: transparent`, which would erase the
+   wordmark entirely on a browser that ignores the clip. */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .wordmark {
+    background-image: linear-gradient(100deg,
+        var(--gleam-base) 0%,
+        var(--gleam-base) 34%,
+        var(--gleam-mid) 44%,
+        var(--gleam-hi) 50%,
+        var(--gleam-mid) 56%,
+        var(--gleam-base) 66%,
+        var(--gleam-base) 100%);
+    background-size: 300% 100%;
+    background-position: 150% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gleam 7s linear infinite;
+  }
+}
+
+@keyframes gleam {
+  to { background-position: -150% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark { animation: none; background-position: 50% 0; }
+  body, .theme-toggle { transition: none; }
+}
+
+.nav nav { display: flex; align-items: center; gap: 1.5rem; }
 .nav nav a { color: var(--text-2); text-decoration: none; font-size: 0.9375rem; }
 .nav nav a:hover { color: var(--text-1); }
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+.theme-toggle:hover {
+  color: var(--text-1);
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+/* Show the icon for the theme you would switch *to*. The bare rule is the
+   no-JS fallback (no data-theme is ever written), matching the dark default. */
+.theme-toggle .icon-sun { display: block; }
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme='light'] .theme-toggle .icon-sun { display: none; }
+:root[data-theme='light'] .theme-toggle .icon-moon { display: block; }
 
 /* ── layout ──────────────────────────────────────────────────────── */
 
@@ -172,36 +259,21 @@ h1 {
 
 /* ── screenshots ─────────────────────────────────────────────────── */
 
+/* Block-level so the `main > * + *` rhythm applies (an inline element ignores
+   margin-top). No aspect-ratio: each capture keeps its own proportions, and the
+   width/height attributes reserve the right box before the file loads. */
 .shot {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
 
-/* Placeholder until the real capture lands. Delete the div, paste the <img>. */
-.shot--empty {
-  display: grid;
-  place-items: center;
-  border-style: dashed;
-  text-align: center;
-  padding: 1rem;
-}
-.shot--empty span {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--text-3);
-}
-.shot--empty em {
-  display: block;
-  margin-top: 0.5rem;
-  font-family: var(--font-body);
-  font-style: normal;
-  color: var(--text-2);
-}
+/* Consecutive screenshots read as a set, so they sit closer than sections do. */
+.shot + .shot { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 
 /* ── feature pillars ─────────────────────────────────────────────── */
 

@@ -1,124 +1,167 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jnana — a second brain that stays on your machine</title>
-<meta name="description" content="A local-first desktop knowledge app. Notes, PDFs, video and a wikilink graph, stored in plain SQLite on your own disk. Optional AI that answers only from your notes.">
-<meta name="theme-color" content="#0d0d0f">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="Jnana — a second brain that stays on your machine">
-<meta property="og:description" content="Notes, PDFs, video and a wikilink graph, stored in plain SQLite on your own disk. Optional AI that answers only from your notes.">
-<meta property="og:url" content="https://jnanaapp.github.io/">
-<meta property="og:image" content="https://jnanaapp.github.io/screenshots/graph.png">
-<meta name="twitter:card" content="summary_large_image">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jnana — a second brain that stays on your machine</title>
+  <meta name="description"
+    content="A local-first desktop knowledge app. Notes, PDFs, video and a wikilink graph, stored in plain SQLite on your own disk. Optional AI that answers only from your notes.">
+  <meta name="theme-color" content="#0d0d0f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jnana — a second brain that stays on your machine">
+  <meta property="og:description"
+    content="Notes, PDFs, video and a wikilink graph, stored in plain SQLite on your own disk. Optional AI that answers only from your notes.">
+  <meta property="og:url" content="https://jnanaapp.github.io/">
+  <meta property="og:image" content="https://jnanaapp.github.io/screenshots/graph.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Resolves the theme before first paint (no flash) and always writes an explicit
+       data-theme, so the stylesheet needs one light block instead of two. -->
+  <script>
+    (function () {
+      var saved = null, os = 'dark';
+      try { saved = localStorage.getItem('jnana-theme'); } catch (e) { }
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) os = 'light';
+      } catch (e) { }
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : os;
+    })();
+  </script>
 </head>
+
 <body>
 
-<header class="nav">
-  <a class="wordmark" href="/">Jnana</a>
-  <nav>
-    <a href="#features">Features</a>
-    <a href="https://github.com/JnanaApp">GitHub</a>
-  </nav>
-</header>
+  <header class="nav">
+    <a class="wordmark" href="/">Jnana</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="https://github.com/JnanaApp">GitHub</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch colour theme">
+        <!-- lucide "sun" and "moon", unmodified paths (ISC licence) -->
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+    </nav>
+  </header>
 
-<main>
+  <main>
 
-  <section class="hero">
-    <h1>A second brain that stays on your machine.</h1>
-    <p class="lede">
-      Notes, PDFs, video and a <code>[[wikilink]]</code> graph, stored in plain SQLite
-      on your own disk. An optional AI layer answers only from your notes, and can
-      run entirely offline.
-    </p>
-    <p class="actions">
-      <span class="btn btn--pending" aria-disabled="true">Downloads coming soon</span>
-      <a class="link-action" href="https://github.com/JnanaApp">Source on GitHub&nbsp;↗</a>
-    </p>
-    <p class="meta">Windows · macOS · Linux · AGPL-3.0</p>
-  </section>
-
-  <!-- Replace the div below with:
-       <img class="shot" src="screenshots/graph.png" width="2560" height="1600" alt="Jnana's knowledge graph: notes as nodes, wikilinks as edges."> -->
-  <div class="shot shot--empty" role="img" aria-label="Screenshot placeholder: knowledge graph">
-    <span>screenshots/graph.png<em>2560×1600 · the knowledge graph</em></span>
-  </div>
-
-  <section id="features" class="pillars">
-
-    <article>
-      <h2>Local-first</h2>
-      <p>
-        Your notes and files live in a SQLite database and an assets folder on your
-        own disk. The app works with no network at all: nothing is uploaded unless
-        you choose a cloud AI provider.
+    <section class="hero">
+      <h1>A second brain that stays on your machine.</h1>
+      <p class="lede">
+        Notes, PDFs, video and a <code>[[wikilink]]</code> graph, stored in plain SQLite
+        on your own disk. An optional AI layer answers only from your notes, and can
+        run entirely offline.
       </p>
-    </article>
-
-    <article>
-      <h2>Media-native</h2>
-      <p>
-        PDFs, local video, audio and images live inside your notes. Mark a PDF up
-        with pen, text and highlights, or click a timestamp to jump to that second
-        of a recorded lecture.
+      <p class="actions">
+        <span class="btn btn--pending" aria-disabled="true">Downloads coming soon</span>
+        <a class="link-action" href="https://github.com/JnanaApp">Source on GitHub&nbsp;↗</a>
       </p>
-    </article>
+      <p class="meta">Windows · macOS · Linux · AGPL-3.0</p>
+    </section>
 
-    <article>
-      <h2>A real graph</h2>
+    <img class="shot" src="screenshots/graph.png" width="1296" height="588"
+      alt="Jnana's knowledge graph: notes as nodes, wikilinks as edges.">
+
+    <section id="features" class="pillars">
+
+      <article>
+        <h2>Local-first</h2>
+        <p>
+          Your notes and files live in a SQLite database and an assets folder on your
+          own disk. The app works with no network at all: nothing is uploaded unless
+          you choose a cloud AI provider.
+        </p>
+      </article>
+
+      <article>
+        <h2>Media-native</h2>
+        <p>
+          PDFs, local video, audio and images live inside your notes. Mark a PDF up
+          with pen, text and highlights, or click a timestamp to jump to that second
+          of a recorded lecture.
+        </p>
+      </article>
+
+      <article>
+        <h2>A real graph</h2>
+        <p>
+          <code>[[wikilinks]]</code> become edges in a force-directed graph you can
+          explore, filter and extend. A freeform canvas sits alongside it when an idea
+          wants space instead of an outline.
+        </p>
+      </article>
+
+      <article>
+        <h2>AI that's optional and grounded</h2>
+        <p>
+          Answers cite the notes they came from and never invent facts. Bring your own
+          API key, or run chat, embeddings and transcription locally so nothing leaves
+          the machine.
+        </p>
+      </article>
+
+    </section>
+
+    <img class="shot" src="screenshots/pdf-markup.png" width="1735" height="900" loading="lazy"
+      alt="A PDF open in Jnana with freehand pen marks, a highlight and a text box.">
+
+    <img class="shot" src="screenshots/ai-citations.png" width="1485" height="935" loading="lazy"
+      alt="An AI answer in Jnana with citations linking back to the source notes.">
+
+    <section class="closing">
       <p>
-        <code>[[wikilinks]]</code> become edges in a force-directed graph you can
-        explore, filter and extend. A freeform canvas sits alongside it when an idea
-        wants space instead of an outline.
+        Everything is stored on your device: one SQLite file and a folder of assets.
+        Nothing is sent anywhere unless you point Jnana at a cloud AI provider, and
+        you can avoid that entirely by running Ollama and a local Whisper server.
+        Any note exports to portable Markdown, and the whole vault to a restorable
+        <code>.zip</code>. The door out is always open.
       </p>
-    </article>
+    </section>
 
-    <article>
-      <h2>AI that's optional and grounded</h2>
-      <p>
-        Answers cite the notes they came from and never invent facts. Bring your own
-        API key, or run chat, embeddings and transcription locally so nothing leaves
-        the machine.
-      </p>
-    </article>
+  </main>
 
-  </section>
-
-  <!-- Replace the div below with:
-       <img class="shot" src="screenshots/pdf-markup.png" width="2560" height="1600" loading="lazy" alt="A PDF open in Jnana with freehand pen marks, a highlight and a text box."> -->
-  <div class="shot shot--empty" role="img" aria-label="Screenshot placeholder: PDF markup">
-    <span>screenshots/pdf-markup.png<em>2560×1600 · marking up a PDF</em></span>
-  </div>
-
-  <!-- Replace the div below with:
-       <img class="shot" src="screenshots/ai-citations.png" width="2560" height="1600" loading="lazy" alt="An AI answer in Jnana with citations linking back to the source notes."> -->
-  <div class="shot shot--empty" role="img" aria-label="Screenshot placeholder: AI answer with citations">
-    <span>screenshots/ai-citations.png<em>2560×1600 · an answer, with its sources</em></span>
-  </div>
-
-  <section class="closing">
+  <footer>
     <p>
-      Everything is stored on your device: one SQLite file and a folder of assets.
-      Nothing is sent anywhere unless you point Jnana at a cloud AI provider, and
-      you can avoid that entirely by running Ollama and a local Whisper server.
-      Any note exports to portable Markdown, and the whole vault to a restorable
-      <code>.zip</code>. The door out is always open.
+      <a href="https://github.com/JnanaApp">Source</a> ·
+      AGPL-3.0-only, with an additional permission for plugins ·
+      No trackers or analytics on this page
     </p>
-  </section>
+  </footer>
 
-</main>
-
-<footer>
-  <p>
-    <a href="https://github.com/JnanaApp">Source</a> ·
-    AGPL-3.0-only, with an additional permission for plugins ·
-    No trackers or analytics on this page
-  </p>
-</footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        // Tested against 'light', not 'dark': if the attribute is somehow missing
+        // the page is rendering its dark default, so the first click must go light.
+        var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        root.dataset.theme = next;
+        try { localStorage.setItem('jnana-theme', next); } catch (e) { }
+      });
+    })();
+  </script>
 
 </body>
+
 </html>

@@ -21,18 +21,29 @@ python -m http.server 8000
 
 Open <http://localhost:8000> and check it at 1280px and 375px wide.
 
-## Adding the screenshots
-
-The page currently renders three dashed placeholder boxes at the exact final size.
-Capture each at **2560×1600** from a demo vault (these become permanently public,
-so do not shoot your real notes), save into `screenshots/`, then in `index.html`
-delete the placeholder `<div>` and uncomment the `<img>` tag above it.
+## Screenshots
 
 | File | Shows |
 | --- | --- |
 | `graph.png` | The knowledge graph: notes as nodes, wikilinks as edges |
 | `pdf-markup.png` | A PDF with pen marks, a highlight and a text box |
 | `ai-citations.png` | An AI answer with citations back to source notes |
+
+Each `<img class="shot">` must carry `width`/`height` matching the file's real pixel
+size. They reserve the correct space before the image loads, and the CSS deliberately
+sets no `aspect-ratio`, so a wrong number means a layout jump rather than a squashed
+image. After replacing a capture, read its real size and update the attributes:
+
+```bash
+python -c "import struct;d=open('screenshots/graph.png','rb').read(24);print(struct.unpack('>II',d[16:24]))"
+```
+
+## Theming
+
+Dark by default, with a toggle in the nav. An inline script in `<head>` resolves the
+theme before first paint (saved choice, else the OS `prefers-color-scheme`) and writes
+`data-theme` on `<html>`, so there is no flash and the stylesheet needs a single
+`:root[data-theme='light']` block. Light values mirror the app's "Paper" preset.
 
 ## Turning the download button on
 
